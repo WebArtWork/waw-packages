@@ -1,6 +1,6 @@
 {
 	"name": "@wawjs/waw-sem",
-	"version": "26.0.1",
+	"version": "26.0.2",
 	"description": "waw server engine: Express, MongoDB through Mongoose, sessions, Socket.IO and generated CRUD routes.",
 	"license": "MIT",
 	"main": "index.js",

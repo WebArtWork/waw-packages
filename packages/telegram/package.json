@@ -1,6 +1,6 @@
 {
 	"name": "@wawjs/waw-telegram",
-	"version": "26.0.0",
+	"version": "26.0.1",
 	"description": "waw Telegram module: contact messages and channels through a grammY bot.",
 	"license": "MIT",
 	"files": [
