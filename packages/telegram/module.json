@@ -1,0 +1,8 @@
+{
+	"name": "Notifier",
+	"router": "index.js",
+	"priority": 10,
+	"dependencies": {
+		"slimbot": "*"
+	}
+}
