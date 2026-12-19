@@ -22,7 +22,7 @@ jobs:
     name: Changeset
     # A pull request that changes a published file needs a changeset: its text becomes the changelog entry.
     # The release pull request of Changesets consumes them, so it is skipped. Dependabot pull requests are
-    # checked too: add a changeset on their branch before merging (see CONTRIBUTING.md).
+    # handled by the Dependabot changeset workflow, which adds the changeset to their branch.
     if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'changeset-release/')
     runs-on: ubuntu-latest
     steps:
@@ -33,6 +33,7 @@ jobs:
       - name: Check for a changeset
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
           shipped="$(echo "$changed" | grep -E '^packages/[^/]+/' | grep -vE '^packages/[^/]+/(test/|CHANGELOG\.md$)' || true)"
@@ -46,6 +47,11 @@ jobs:
                 awk 'n >= 2; /^---$/ { n++ }' "$file"
               done
             } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if [ -n "$shipped" ] && [ "$PR_AUTHOR" = "dependabot[bot]" ]; then
+            echo "Dependabot pull request: the Dependabot changeset workflow adds the changeset when a published dependency changes." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 

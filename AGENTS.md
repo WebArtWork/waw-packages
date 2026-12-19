@@ -67,8 +67,9 @@ No `^`, `~`, `*` or `latest`: two deploys of the same commit run the same code.
   GitHub release. Merge it before the next feature pull request.
 - Agents never publish or tag by hand. A new package is published once by the owner, who then sets its trusted
   publisher: `npx -y npm@latest trust github @wawjs/waw-<name> --repository WebArtWork/waw-packages --file release.yml --allow-publish`.
-- Dependabot opens weekly pull requests for npm and monthly ones for GitHub Actions. Add a changeset on the branch
-  of one that changes a package's dependencies before merging it.
+- Dependabot opens weekly pull requests for npm and monthly ones for GitHub Actions. The Dependabot changeset
+  workflow adds a `patch` changeset to the branch of one that changes a package's `dependencies`; check that a
+  major update (pm2 6 to 7) still works before merging it.
 
 ## Commands
 
