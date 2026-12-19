@@ -1,6 +1,48 @@
 {
-  "name": "@wawjs/waw-sem",
-  "version": "26.0.1",
-  "main": "index.js",
-  "license": "MIT"
+	"name": "@wawjs/waw-sem",
+	"version": "26.0.1",
+	"description": "waw server engine: Express, MongoDB through Mongoose, sessions, Socket.IO and generated CRUD routes.",
+	"license": "MIT",
+	"main": "index.js",
+	"files": [
+		"**/*.js",
+		"**/*.json",
+		"**/*.md",
+		"!test/**",
+		"module/**"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/WebArtWork/waw-packages.git",
+		"directory": "packages/sem"
+	},
+	"homepage": "https://api.itkamianets.com/packages/waw-sem",
+	"bugs": {
+		"url": "https://github.com/WebArtWork/waw-packages/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"waw",
+		"waw-module",
+		"api-itkp",
+		"sem"
+	],
+	"dependencies": {
+		"cors": "2.8.6",
+		"express": "5.2.1",
+		"express-session": "1.19.0",
+		"mongoose": "9.13.6",
+		"connect-mongo": "6.0.0",
+		"formidable": "3.5.4",
+		"method-override": "3.0.0",
+		"serve-favicon": "2.5.1",
+		"cookie-parser": "1.4.7",
+		"socket.io": "4.8.3",
+		"marked": "17.0.1"
+	}
 }

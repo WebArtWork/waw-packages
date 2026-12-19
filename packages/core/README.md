@@ -43,7 +43,7 @@ CLI commands are implemented in `server/core/cli.js` and delegated to utility fi
 
 Creates a new project directory by cloning a template repository. The project name may be provided as an argument or entered interactively. The template repository can be selected interactively, passed as a numeric option, or provided directly as a URL.
 
-The interactive list offers the built-in starters (waw Server, Angular, React, Vue, Unity) and a set of regional "IT Space" entries. Selecting a space (e.g. *IT Kamianets*) opens a second menu of that space's project/theme repositories.
+The interactive list offers the built-in starters (waw Server, Angular, React, Vue, Unity) and a set of regional "IT Space" entries. Selecting a space (e.g. _IT Kamianets_) opens a second menu of that space's project/theme repositories.
 
 If no branch is specified, `master` is used by default. After cloning, git metadata is removed (`waw.git.remove`) to keep the generated project clean.
 
@@ -118,7 +118,7 @@ Prints aggregated AI instructions by concatenating the global `AI_INSTRUCTIONS.m
 
 ## Module Manifest
 
-The core module is defined by `server/core/module.json`. It declares a repository URL, installs `pm2` as a dependency, and is ordered before all other modules using `"before": "*"` to ensure its CLI commands and runtime helpers are available first.
+The core module is defined by `module.json`: it is ordered before all other modules with `"before": "*"`, so its CLI commands and runtime helpers are available first. Its npm dependency (`pm2`) is declared in `package.json` and installed by npm with the package.
 
 ---
 

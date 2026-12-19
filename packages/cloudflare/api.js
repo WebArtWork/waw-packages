@@ -1,9 +1,9 @@
-const crypto = require("crypto");
+const crypto = require('crypto');
 
 module.exports = async function (waw) {
 	if (!waw?.config?.cloudflare) return;
 
-	const { createCloudflare } = require("./util.cloudflare");
+	const { createCloudflare } = require('./util.cloudflare');
 
 	// attach module namespace
 	waw.cloudflare = waw.cloudflare || {};
@@ -20,14 +20,12 @@ module.exports = async function (waw) {
 	function mimeAllowed(mime) {
 		if (!allowedMime) return true;
 		return allowedMime.some(
-			(m) =>
-				m === mime ||
-				(m.endsWith("/*") && mime.startsWith(m.slice(0, -1))),
+			m => m === mime || (m.endsWith('/*') && mime.startsWith(m.slice(0, -1))),
 		);
 	}
 
 	// you renamed the base
-	const router = waw.router("/api/cloudflare");
+	const router = waw.router('/api/cloudflare');
 	router.options(/.*/, waw.cors());
 	router.use(waw.cors());
 
@@ -37,8 +35,8 @@ module.exports = async function (waw) {
 	const ensureUploader = (req, res, next) => {
 		if (req.user) return next();
 
-		const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-		const workerKey = String(waw.config.workflowWorkerKey || "");
+		const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+		const workerKey = String(waw.config.workflowWorkerKey || '');
 
 		if (
 			token &&
@@ -51,40 +49,34 @@ module.exports = async function (waw) {
 
 		try {
 			ensureFirebase =
-				ensureFirebase || require("../deploy/util.firebase").ensureFirebaseUser(waw);
+				ensureFirebase || require('../deploy/util.firebase').ensureFirebaseUser(waw);
 		} catch {
-			return res.status(401).json({ error: "sign-in required" });
+			return res.status(401).json({ error: 'sign-in required' });
 		}
 
 		return ensureFirebase(req, res, next);
 	};
 
-	async function uploadBase64File({
-		base64,
-		dataUrl,
-		mime,
-		container,
-		name = "file",
-	}) {
+	async function uploadBase64File({ base64, dataUrl, mime, container, name = 'file' }) {
 		const parsed = parseBase64Input({ base64, dataUrl, mime });
-		const contentType = parsed.mime || "application/octet-stream";
+		const contentType = parsed.mime || 'application/octet-stream';
 
 		if (contentType && !mimeAllowed(contentType)) {
-			const err = new Error("mime not allowed");
+			const err = new Error('mime not allowed');
 			err.status = 415;
 			throw err;
 		}
 
 		const b64 = cleanBase64(parsed.base64);
-		const buf = Buffer.from(b64, "base64");
+		const buf = Buffer.from(b64, 'base64');
 
 		if (!buf?.length) {
-			const err = new Error("empty file");
+			const err = new Error('empty file');
 			err.status = 400;
 			throw err;
 		}
 		if (buf.length > maxUploadBytes) {
-			const err = new Error("invalid size");
+			const err = new Error('invalid size');
 			err.status = 413;
 			throw err;
 		}
@@ -94,12 +86,12 @@ module.exports = async function (waw) {
 			container ||
 			waw.config.cloudflare.defaultContainer ||
 			waw.config.cloudflare.container ||
-			"general";
+			'general';
 
 		const key = provider.makeKey({
 			containerId,
 			fileId: id,
-			variant: "original",
+			variant: 'original',
 			name,
 		});
 
@@ -114,18 +106,18 @@ module.exports = async function (waw) {
 		});
 
 		const put = await fetch(uploadUrl, {
-			method: "PUT",
+			method: 'PUT',
 			headers: {
-				"Content-Type": contentType,
+				'Content-Type': contentType,
 			},
 			body: buf,
 		});
 
 		if (!put.ok) {
-			const err = new Error("upload failed");
+			const err = new Error('upload failed');
 			err.status = 502;
 			err.uploadStatus = put.status;
-			err.details = (await put.text().catch(() => "")).slice(0, 300);
+			err.details = (await put.text().catch(() => '')).slice(0, 300);
 			throw err;
 		}
 
@@ -137,15 +129,13 @@ module.exports = async function (waw) {
 			name,
 			mime: contentType,
 			size: buf.length,
-			status: "uploaded",
+			status: 'uploaded',
 			createdAt: Date.now(),
 		};
 
 		mem.set(id, record);
 
-		const publicUrl =
-			provider.getPublicUrl(key) ||
-			(await provider.signDownload({ key }));
+		const publicUrl = provider.getPublicUrl(key) || (await provider.signDownload({ key }));
 
 		return {
 			ok: true,
@@ -157,7 +147,7 @@ module.exports = async function (waw) {
 		};
 	}
 
-	waw.base64ToUrl = async (base64, container = "general", opts = {}) => {
+	waw.base64ToUrl = async (base64, container = 'general', opts = {}) => {
 		const uploaded = await uploadBase64File({
 			base64,
 			container,
@@ -170,23 +160,22 @@ module.exports = async function (waw) {
 	 * POST /api/cloudflare/upload-intent
 	 * body: { container, name, mime, size }
 	 */
-	router.post("/upload-intent", ensureUploader, async (req, res) => {
+	router.post('/upload-intent', ensureUploader, async (req, res) => {
 		try {
-			const { container, name = "file", mime, size } = req.body || {};
+			const { container, name = 'file', mime, size } = req.body || {};
 
-			if (!container)
-				return res.status(400).json({ error: "container required" });
+			if (!container) return res.status(400).json({ error: 'container required' });
 			if (!size || size > maxUploadBytes)
-				return res.status(413).json({ error: "invalid size" });
+				return res.status(413).json({ error: 'invalid size' });
 			if (mime && !mimeAllowed(mime))
-				return res.status(415).json({ error: "mime not allowed" });
+				return res.status(415).json({ error: 'mime not allowed' });
 
 			const id = crypto.randomUUID();
 
 			const key = provider.makeKey({
 				containerId: container,
 				fileId: id,
-				variant: "original",
+				variant: 'original',
 				name,
 			});
 
@@ -197,7 +186,7 @@ module.exports = async function (waw) {
 
 			const uploadUrl = await provider.signUpload({
 				key,
-				contentType: mime || "application/octet-stream",
+				contentType: mime || 'application/octet-stream',
 			});
 
 			const record = {
@@ -206,8 +195,8 @@ module.exports = async function (waw) {
 				key,
 				prefix,
 				name,
-				mime: mime || "application/octet-stream",
-				status: "pending",
+				mime: mime || 'application/octet-stream',
+				status: 'pending',
 				createdAt: Date.now(),
 			};
 
@@ -218,12 +207,12 @@ module.exports = async function (waw) {
 				key,
 				prefix,
 				uploadUrl,
-				headers: { "Content-Type": mime || "application/octet-stream" },
+				headers: { 'Content-Type': mime || 'application/octet-stream' },
 				publicUrl: provider.getPublicUrl(key),
 			});
 		} catch (e) {
 			console.error(e);
-			res.status(500).json({ error: "internal error" });
+			res.status(500).json({ error: 'internal error' });
 		}
 	});
 
@@ -231,24 +220,23 @@ module.exports = async function (waw) {
 	 * POST /api/cloudflare/confirm
 	 * body: { id }
 	 */
-	router.post("/confirm", ensureUploader, (req, res) => {
+	router.post('/confirm', ensureUploader, (req, res) => {
 		const { id } = req.body || {};
 		const rec = mem.get(id);
-		if (!rec) return res.status(404).json({ error: "not found" });
-		rec.status = "uploaded";
+		if (!rec) return res.status(404).json({ error: 'not found' });
+		rec.status = 'uploaded';
 		res.json({ ok: true, file: rec });
 	});
 
 	/**
 	 * GET /api/cloudflare/:id/url
 	 */
-	router.get("/:id/url", async (req, res) => {
+	router.get('/:id/url', async (req, res) => {
 		const rec = mem.get(req.params.id);
-		if (!rec) return res.status(404).json({ error: "not found" });
+		if (!rec) return res.status(404).json({ error: 'not found' });
 
 		const url =
-			provider.getPublicUrl(rec.key) ||
-			(await provider.signDownload({ key: rec.key }));
+			provider.getPublicUrl(rec.key) || (await provider.signDownload({ key: rec.key }));
 
 		res.json({ url });
 	});
@@ -256,9 +244,9 @@ module.exports = async function (waw) {
 	/**
 	 * DELETE /api/cloudflare/:id
 	 */
-	router.delete("/:id", ensureUploader, async (req, res) => {
+	router.delete('/:id', ensureUploader, async (req, res) => {
 		const rec = mem.get(req.params.id);
-		if (!rec) return res.status(404).json({ error: "not found" });
+		if (!rec) return res.status(404).json({ error: 'not found' });
 
 		await provider.deletePrefix({ prefix: rec.prefix });
 		mem.delete(req.params.id);
@@ -270,19 +258,19 @@ module.exports = async function (waw) {
 		// Returns: { mime, base64 }
 		if (dataUrl) {
 			const m = String(dataUrl).match(/^data:([^;]+);base64,(.+)$/);
-			if (!m) throw new Error("invalid dataUrl format");
+			if (!m) throw new Error('invalid dataUrl format');
 			return { mime: m[1], base64: m[2] };
 		}
-		if (!base64) throw new Error("base64 or dataUrl required");
+		if (!base64) throw new Error('base64 or dataUrl required');
 		return {
-			mime: mime || "application/octet-stream",
+			mime: mime || 'application/octet-stream',
 			base64: String(base64),
 		};
 	}
 
 	function cleanBase64(b64) {
 		// tolerate whitespace/newlines
-		return String(b64).replace(/\s+/g, "");
+		return String(b64).replace(/\s+/g, '');
 	}
 
 	/**
@@ -291,11 +279,10 @@ module.exports = async function (waw) {
 	 *
 	 * Note: base64 in JSON adds ~33% overhead. Ensure your express.json({limit}) is large enough.
 	 */
-	router.post("/upload-base64", ensureUploader, async (req, res) => {
+	router.post('/upload-base64', ensureUploader, async (req, res) => {
 		try {
-			const { container, name = "file" } = req.body || {};
-			if (!container)
-				return res.status(400).json({ error: "container required" });
+			const { container, name = 'file' } = req.body || {};
+			if (!container) return res.status(400).json({ error: 'container required' });
 
 			res.json({
 				...(await uploadBase64File({
@@ -307,7 +294,7 @@ module.exports = async function (waw) {
 		} catch (e) {
 			console.error(e);
 			res.status(e.status || 500).json({
-				error: e.status ? e.message : "internal error",
+				error: e.status ? e.message : 'internal error',
 				status: e.uploadStatus,
 				details: e.details,
 			});

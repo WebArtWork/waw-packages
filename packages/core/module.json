@@ -1,8 +1,4 @@
 {
-	"repo": "https://github.com/WebArtWork/waw-core.git",
 	"name": "Core",
-	"before": "*",
-	"dependencies": {
-		"pm2": "6.0.14"
-	}
+	"before": "*"
 }

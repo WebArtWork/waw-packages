@@ -1,11 +1,11 @@
-const path = require("node:path");
-const express = require("express");
+const path = require('node:path');
+const express = require('express');
 const session = require('express-session');
-const http = require("http");
-const cors = require("cors");
-const favicon = require("serve-favicon");
-const cookieParser = require("cookie-parser");
-const methodOverride = require("method-override");
+const http = require('http');
+const cors = require('cors');
+const favicon = require('serve-favicon');
+const cookieParser = require('cookie-parser');
+const methodOverride = require('method-override');
 
 module.exports = function (waw) {
 	const app = express();
@@ -46,7 +46,7 @@ module.exports = function (waw) {
 		}),
 	);
 	app.use(cookieParser());
-	app.use(methodOverride("X-HTTP-Method-Override"));
+	app.use(methodOverride('X-HTTP-Method-Override'));
 	app.use(express.json({ limit: '10mb' }));
 	app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
@@ -66,7 +66,7 @@ module.exports = function (waw) {
 	 */
 	const baseRouter = waw.router('');
 	// baseRouter.use(corsConfig())
-	baseRouter.get("/status", (req, res) => {
+	baseRouter.get('/status', (req, res) => {
 		res.status(200).send(true);
 	});
 
@@ -83,13 +83,13 @@ module.exports = function (waw) {
 	};
 
 	waw.role = function (roles, middleware) {
-		if (typeof roles === "function") {
+		if (typeof roles === 'function') {
 			middleware = roles;
-			roles = "";
+			roles = '';
 		}
 
-		if (typeof roles === "string") {
-			roles = roles.split(" ");
+		if (typeof roles === 'string') {
+			roles = roles.split(' ');
 		}
 
 		return function (req, res, next) {

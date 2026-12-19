@@ -1,19 +1,19 @@
 module.exports = function (waw) {
 	// wait
-	waw.wait = async (time) => {
-		return await new Promise((resolve) => setTimeout(resolve, time));
+	waw.wait = async time => {
+		return await new Promise(resolve => setTimeout(resolve, time));
 	};
 
 	// http
 	waw.http = function (hostname, port = 443) {
-		const post = (method) => {
+		const post = method => {
 			return async function (path, body, callback) {
 				try {
-					const response = await fetch(hostname + ":" + port + path, {
+					const response = await fetch(hostname + ':' + port + path, {
 						method,
 						headers: {
 							...this.headers,
-							"Content-Type": "application/json",
+							'Content-Type': 'application/json',
 						},
 						body: JSON.stringify(body),
 					});
@@ -35,10 +35,10 @@ module.exports = function (waw) {
 
 		return {
 			headers: {},
-			get: async function (path, callback = (resp) => {}) {
+			get: async function (path, callback = resp => {}) {
 				try {
-					const response = await fetch(hostname + ":" + port + path, {
-						method: "GET",
+					const response = await fetch(hostname + ':' + port + path, {
+						method: 'GET',
 						headers: this.headers,
 					});
 
@@ -47,8 +47,8 @@ module.exports = function (waw) {
 						return false;
 					}
 
-					const contentType = response.headers.get("content-type");
-					if (contentType && contentType.includes("application/json")) {
+					const contentType = response.headers.get('content-type');
+					if (contentType && contentType.includes('application/json')) {
 						const resp = await response.json();
 						callback(resp);
 						return resp;
@@ -62,10 +62,10 @@ module.exports = function (waw) {
 					return false;
 				}
 			},
-			post: post("POST"),
-			put: post("PUT"),
-			patch: post("PATCH"),
-			delete: post("DELETE"),
+			post: post('POST'),
+			put: post('PUT'),
+			patch: post('PATCH'),
+			delete: post('DELETE'),
 		};
 	};
 };

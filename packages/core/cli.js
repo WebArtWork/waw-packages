@@ -1,5 +1,5 @@
 module.exports.love = function (waw) {
-	console.log("waw Loves you :) ");
+	console.log('waw Loves you :) ');
 
 	process.exit();
 };
@@ -14,14 +14,14 @@ module.exports.update = function (waw) {
 	waw.rm(waw.wawPath, 'server');
 
 	waw.git.forceSync(waw.wawPath, {
-		repo: 'https://github.com/WebArtWork/waw.git'
-	})
+		repo: 'https://github.com/WebArtWork/waw.git',
+	});
 
 	process.exit();
 };
 
-const scaffold = require("./util.scaffold");
-const maintain = require("./util.maintain");
+const scaffold = require('./util.scaffold');
+const maintain = require('./util.maintain');
 
 /*
  *	Create new project
@@ -44,25 +44,23 @@ module.exports.css = scaffold.changeCss;
 /*
  *	Version management
  */
-module.exports["--version"] = maintain.version;
-module.exports["-version"] = maintain.version;
-module.exports["--v"] = maintain.version;
-module.exports["-v"] = maintain.version;
+module.exports['--version'] = maintain.version;
+module.exports['-version'] = maintain.version;
+module.exports['--v'] = maintain.version;
+module.exports['-v'] = maintain.version;
 module.exports.version = maintain.version;
 module.exports.ver = maintain.version;
 module.exports.v = maintain.version;
-
 
 /*
  *	Sync management
  */
 module.exports.sync = maintain.sync;
 
-
 /*
  *	PM2 management
  */
-const pm2util = require("./util.pm2");
+const pm2util = require('./util.pm2');
 
 module.exports.start = pm2util.start;
 module.exports.stop = pm2util.stop;

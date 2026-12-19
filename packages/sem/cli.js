@@ -1,4 +1,4 @@
-const scaffold = require("./util.scaffold");
+const scaffold = require('./util.scaffold');
 
 /*
  *	Modules management

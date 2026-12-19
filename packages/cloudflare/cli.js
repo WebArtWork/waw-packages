@@ -1,11 +1,7 @@
 // server/cloudflare/cli.js
-const fs = require("fs");
-const path = require("path");
-const {
-	S3Client,
-	PutObjectCommand,
-	ListObjectsV2Command,
-} = require("@aws-sdk/client-s3");
+const fs = require('fs');
+const path = require('path');
+const { S3Client, PutObjectCommand, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 
 function usage() {
 	console.log(
@@ -27,46 +23,46 @@ Examples:
 
 function ensureNoTrailingSlash(s) {
 	if (!s) return s;
-	return s.endsWith("/") ? s.slice(0, -1) : s;
+	return s.endsWith('/') ? s.slice(0, -1) : s;
 }
 
-function safeExtFromName(name = "") {
-	const idx = name.lastIndexOf(".");
-	if (idx <= 0) return "";
+function safeExtFromName(name = '') {
+	const idx = name.lastIndexOf('.');
+	if (idx <= 0) return '';
 	const ext = name
 		.slice(idx + 1)
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "");
-	return ext ? `.${ext}` : "";
+		.replace(/[^a-z0-9]+/g, '');
+	return ext ? `.${ext}` : '';
 }
 
-function slugId(s = "") {
+function slugId(s = '') {
 	return String(s)
-		.normalize("NFKD")
-		.replace(/[^a-zA-Z0-9/_-]+/g, "_")
-		.replace(/\/+/g, "/")
-		.replace(/^\//, "")
-		.replace(/\/$/, "")
+		.normalize('NFKD')
+		.replace(/[^a-zA-Z0-9/_-]+/g, '_')
+		.replace(/\/+/g, '/')
+		.replace(/^\//, '')
+		.replace(/\/$/, '')
 		.slice(0, 120);
 }
 
-function guessMimeByExt(filename = "") {
+function guessMimeByExt(filename = '') {
 	const ext = path.extname(filename).toLowerCase();
-	if (ext === ".jpg" || ext === ".jpeg") return "image/jpeg";
-	if (ext === ".png") return "image/png";
-	if (ext === ".webp") return "image/webp";
-	if (ext === ".gif") return "image/gif";
-	if (ext === ".svg") return "image/svg+xml";
-	if (ext === ".pdf") return "application/pdf";
-	if (ext === ".zip") return "application/zip";
-	if (ext === ".txt") return "text/plain";
-	if (ext === ".json") return "application/json";
-	return "application/octet-stream";
+	if (ext === '.jpg' || ext === '.jpeg') return 'image/jpeg';
+	if (ext === '.png') return 'image/png';
+	if (ext === '.webp') return 'image/webp';
+	if (ext === '.gif') return 'image/gif';
+	if (ext === '.svg') return 'image/svg+xml';
+	if (ext === '.pdf') return 'application/pdf';
+	if (ext === '.zip') return 'application/zip';
+	if (ext === '.txt') return 'text/plain';
+	if (ext === '.json') return 'application/json';
+	return 'application/octet-stream';
 }
 
 function encodeKeyForUrl(key) {
 	// keep slashes, but escape everything else
-	return encodeURI(key).replace(/%2F/g, "/");
+	return encodeURI(key).replace(/%2F/g, '/');
 }
 
 function makePublicUrl(publicBaseUrl, key) {
@@ -76,24 +72,19 @@ function makePublicUrl(publicBaseUrl, key) {
 
 function makeClient(waw) {
 	const cfg = waw?.config?.cloudflare;
-	if (!cfg) throw new Error("missing waw.config.cloudflare");
+	if (!cfg) throw new Error('missing waw.config.cloudflare');
 
 	const accountId = cfg.accountId;
 	const endpoint =
-		cfg.endpoint ||
-		(accountId ? `https://${accountId}.r2.cloudflarestorage.com` : null);
+		cfg.endpoint || (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : null);
 
-	if (!endpoint)
-		throw new Error(
-			"cloudflare.endpoint or cloudflare.accountId is required",
-		);
-	if (!cfg.bucket) throw new Error("cloudflare.bucket is required");
-	if (!cfg.accessKeyId) throw new Error("cloudflare.accessKeyId is required");
-	if (!cfg.secretAccessKey)
-		throw new Error("cloudflare.secretAccessKey is required");
+	if (!endpoint) throw new Error('cloudflare.endpoint or cloudflare.accountId is required');
+	if (!cfg.bucket) throw new Error('cloudflare.bucket is required');
+	if (!cfg.accessKeyId) throw new Error('cloudflare.accessKeyId is required');
+	if (!cfg.secretAccessKey) throw new Error('cloudflare.secretAccessKey is required');
 
 	const client = new S3Client({
-		region: "auto",
+		region: 'auto',
 		endpoint,
 		credentials: {
 			accessKeyId: cfg.accessKeyId,
@@ -104,9 +95,7 @@ function makeClient(waw) {
 
 	return {
 		bucket: cfg.bucket,
-		publicBaseUrl: cfg.publicBaseUrl
-			? ensureNoTrailingSlash(cfg.publicBaseUrl)
-			: "",
+		publicBaseUrl: cfg.publicBaseUrl ? ensureNoTrailingSlash(cfg.publicBaseUrl) : '',
 		client,
 	};
 }
@@ -114,8 +103,8 @@ function makeClient(waw) {
 function makeKey(containerId, imageId, localFilename) {
 	const c = slugId(containerId);
 	const i = slugId(imageId);
-	if (!c) throw new Error("containerId is required");
-	if (!i) throw new Error("imageId is required");
+	if (!c) throw new Error('containerId is required');
+	if (!i) throw new Error('imageId is required');
 
 	const ext = safeExtFromName(localFilename);
 	return `${c}/${i}/original${ext}`;
@@ -147,10 +136,10 @@ async function upload(waw, containerId, imageId, localPath) {
 
 	const publicUrl = makePublicUrl(s3.publicBaseUrl, key);
 
-	console.log("[cloudflare] uploaded");
-	console.log("  bucket:", s3.bucket);
-	console.log("  key   :", key);
-	console.log("  url   :", publicUrl || "(no publicBaseUrl configured)");
+	console.log('[cloudflare] uploaded');
+	console.log('  bucket:', s3.bucket);
+	console.log('  key   :', key);
+	console.log('  url   :', publicUrl || '(no publicBaseUrl configured)');
 }
 
 /**
@@ -185,14 +174,12 @@ async function list(waw, containerId, imageId) {
 	const containerSlug = slugId(containerId);
 
 	// if imageId passed -> list that image folder, else list whole container
-	const prefix = imageId
-		? `${containerSlug}/${slugId(imageId)}/`
-		: `${containerSlug}/`;
+	const prefix = imageId ? `${containerSlug}/${slugId(imageId)}/` : `${containerSlug}/`;
 
 	const items = await listAllObjects(s3, prefix);
 
 	if (!items.length) {
-		console.log("[cloudflare] empty:", prefix);
+		console.log('[cloudflare] empty:', prefix);
 		return;
 	}
 
@@ -204,8 +191,8 @@ async function list(waw, containerId, imageId) {
 		const grouped = new Map();
 
 		for (const o of items) {
-			const key = o.Key || "";
-			const parts = key.split("/");
+			const key = o.Key || '';
+			const parts = key.split('/');
 			// expected: container/imageId/...
 			if (parts.length < 2) continue;
 			if (parts[0] !== containerSlug) continue;
@@ -229,9 +216,7 @@ async function list(waw, containerId, imageId) {
 			for (const it of objs) {
 				const url = makePublicUrl(s3.publicBaseUrl, it.key);
 				console.log(`  • ${it.key} (${it.size} bytes)`);
-				console.log(
-					`    url: ${url || "(no publicBaseUrl configured)"}`,
-				);
+				console.log(`    url: ${url || '(no publicBaseUrl configured)'}`);
 			}
 		}
 		return;
@@ -243,24 +228,24 @@ async function list(waw, containerId, imageId) {
 		const key = o.Key;
 		const url = makePublicUrl(s3.publicBaseUrl, key);
 		console.log(`- ${key} (${o.Size} bytes)`);
-		console.log(`  url: ${url || "(no publicBaseUrl configured)"}`);
+		console.log(`  url: ${url || '(no publicBaseUrl configured)'}`);
 	}
 }
 
 // waw expects "cloudflare" export to be a FUNCTION
-module.exports.cloudflare = async (waw) => {
-	const sub = (waw?.argv?.[1] || "").toLowerCase();
+module.exports.cloudflare = async waw => {
+	const sub = (waw?.argv?.[1] || '').toLowerCase();
 	const containerId = waw?.argv?.[2];
 	const imageId = waw?.argv?.[3];
 	const localPath = waw?.argv?.[4];
 
-	if (!sub || sub === "help" || sub === "-h" || sub === "--help") {
+	if (!sub || sub === 'help' || sub === '-h' || sub === '--help') {
 		usage();
 		return;
 	}
 
-	if (sub === "upload") return upload(waw, containerId, imageId, localPath);
-	if (sub === "list") return list(waw, containerId, imageId);
+	if (sub === 'upload') return upload(waw, containerId, imageId, localPath);
+	if (sub === 'list') return list(waw, containerId, imageId);
 
 	usage();
 };

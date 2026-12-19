@@ -1,10 +1,12 @@
 module.exports = function (waw) {
 	const Schema = waw.mongoose.Schema({
 		appId: String,
-		title: String,
-		formId: String,
-		active: Boolean,
 		domain: String,
+		formId: String,
+
+		title: String,
+		active: Boolean,
+		// Embedded components of forms saved before Formcomponent; @wawjs/ngx-form still sends them.
 		components: [
 			{
 				name: String,
@@ -16,19 +18,14 @@ module.exports = function (waw) {
 		],
 	});
 
-	Schema.methods.create = function (obj, user, sd) {
-		this.title = obj.title;
-
+	Schema.methods.create = function (obj) {
 		this.appId = obj.appId;
-
-		this.active = !!obj.active;
-
-		this.formId = obj.formId;
-
-		this.components = obj.components;
-
 		this.domain = obj.domain;
+		this.formId = obj.formId;
+		this.title = obj.title;
+		this.active = !!obj.active;
+		this.components = obj.components;
 	};
 
-	return (waw.Form = waw.mongoose.model("Form", Schema));
+	return (waw.Form = waw.mongoose.model('Form', Schema));
 };

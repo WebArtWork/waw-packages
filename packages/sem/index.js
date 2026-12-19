@@ -1,11 +1,11 @@
 module.exports = async function (waw) {
-	require("./util.express")(waw);
+	require('./util.express')(waw);
 
-	await require("./util.mongo")(waw);
+	await require('./util.mongo')(waw);
 
-	require("./util.socket")(waw);
+	require('./util.socket')(waw);
 
-	require("./util.crud")(waw);
+	require('./util.crud')(waw);
 
 	for (const m of waw.modules) {
 		for (const f of m.files) {
@@ -30,7 +30,13 @@ module.exports = async function (waw) {
 		const status =
 			err.statusCode ||
 			err.status ||
-			(err.name === 'ValidationError' ? 422 : err.name === 'CastError' ? 400 : err.code === 11000 ? 409 : 500);
+			(err.name === 'ValidationError'
+				? 422
+				: err.name === 'CastError'
+					? 400
+					: err.code === 11000
+						? 409
+						: 500);
 
 		if (status >= 500) {
 			console.error('[sem] route error:', err.message);
@@ -40,16 +46,16 @@ module.exports = async function (waw) {
 	});
 
 	// safety net for unhandled rejections from project api.js files
-	process.on('unhandledRejection', (err) => {
+	process.on('unhandledRejection', err => {
 		console.error('[sem] unhandled rejection:', err?.message || err);
 	});
 
 	/*
-	*	Start server
-	*/
+	 *	Start server
+	 */
 	if (!waw.config.port) waw.config.port = 8080;
 
 	waw.server.listen(waw.config.port);
 
-	console.log("App listening on port " + waw.config.port);
+	console.log('App listening on port ' + waw.config.port);
 };

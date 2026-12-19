@@ -5,7 +5,7 @@ const path = require('node:path');
 const MAX_IMAGE_SIZE = 512;
 
 module.exports = function asset(waw) {
-	run(waw).catch((error) => {
+	run(waw).catch(error => {
 		console.error(error.message);
 		process.exitCode = 1;
 	});
@@ -24,7 +24,9 @@ async function run(waw) {
 	const response = await fetch(url);
 
 	if (!response.ok) {
-		throw new Error(`Image download failed with status ${response.status} ${response.statusText}.`);
+		throw new Error(
+			`Image download failed with status ${response.status} ${response.statusText}.`,
+		);
 	}
 
 	const sourceBuffer = Buffer.from(await response.arrayBuffer());
@@ -45,9 +47,7 @@ async function run(waw) {
 
 function resolveOutputPath(projectPath, destination) {
 	const requestedPath = path.resolve(projectPath, destination);
-	return requestedPath.toLowerCase().endsWith('.webp')
-		? requestedPath
-		: `${requestedPath}.webp`;
+	return requestedPath.toLowerCase().endsWith('.webp') ? requestedPath : `${requestedPath}.webp`;
 }
 
 function loadSharp() {
