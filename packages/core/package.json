@@ -1,6 +1,6 @@
 {
 	"name": "@wawjs/waw-core",
-	"version": "26.0.2",
+	"version": "26.0.3",
 	"description": "waw core module: project and module scaffolding, sync, PM2 process control and small runtime helpers.",
 	"license": "MIT",
 	"main": "index.js",

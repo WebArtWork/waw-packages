@@ -1,6 +1,6 @@
 {
 	"name": "@wawjs/waw-cloudflare",
-	"version": "26.0.0",
+	"version": "26.0.1",
 	"description": "waw Cloudflare R2 module: upload intents, base64 uploads and signed URLs over the S3 API.",
 	"license": "MIT",
 	"files": [
