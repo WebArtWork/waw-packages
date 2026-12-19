@@ -4,27 +4,16 @@
 		{
 			"name": "form",
 			"update": {
-				"keys": [
-					"title"
-				]
+				"keys": ["title"]
 			},
-			"delete": [
-				""
-			]
+			"delete": [""]
 		},
 		{
 			"name": "formcomponent",
 			"update": {
-				"keys": [
-					"name",
-					"key",
-					"props",
-					"components"
-				]
+				"keys": ["name", "key", "props", "components"]
 			},
-			"delete": [
-				""
-			]
+			"delete": [""]
 		}
 	]
 }

@@ -7,5 +7,5 @@ module.exports = function (waw) {
 		title: String,
 	});
 
-	return (waw.Form = waw.mongoose.model("Form", Schema));
+	return (waw.Form = waw.mongoose.model('Form', Schema));
 };

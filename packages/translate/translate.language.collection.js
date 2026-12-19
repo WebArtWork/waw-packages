@@ -7,8 +7,5 @@ module.exports = async function (waw) {
 		this.name = obj.name;
 	};
 
-	return (waw.Translatelanguage = waw.mongoose.model(
-		"Translatelanguage",
-		Schema
-	));
+	return (waw.Translatelanguage = waw.mongoose.model('Translatelanguage', Schema));
 };

@@ -4,35 +4,23 @@
 		{
 			"name": "translate",
 			"update": {
-				"keys": [
-					"text"
-				]
+				"keys": ["text"]
 			},
-			"delete": [
-				""
-			]
+			"delete": [""]
 		},
 		{
 			"name": "translatephrase",
 			"update": {
-				"keys": [
-					"text"
-				]
+				"keys": ["text"]
 			},
-			"delete": [
-				""
-			]
+			"delete": [""]
 		},
 		{
 			"name": "translatelanguage",
 			"update": {
-				"keys": [
-					"name"
-				]
+				"keys": ["name"]
 			},
-			"delete": [
-				""
-			]
+			"delete": [""]
 		}
 	]
 }

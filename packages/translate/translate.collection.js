@@ -3,11 +3,11 @@ module.exports = async function (waw) {
 		text: String,
 		language: {
 			type: waw.mongoose.Schema.Types.ObjectId,
-			ref: "Translatelanguage",
+			ref: 'Translatelanguage',
 		},
 		phrase: {
 			type: waw.mongoose.Schema.Types.ObjectId,
-			ref: "Translatephrase",
+			ref: 'Translatephrase',
 		},
 	});
 
@@ -19,5 +19,5 @@ module.exports = async function (waw) {
 		this.phrase = obj.phrase;
 	};
 
-	return (waw.Translate = waw.mongoose.model("Translate", Schema));
+	return (waw.Translate = waw.mongoose.model('Translate', Schema));
 };

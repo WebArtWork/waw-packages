@@ -10,8 +10,5 @@ module.exports = async function (waw) {
 		this.text = obj.text;
 	};
 
-	return (waw.Translatephrase = waw.mongoose.model(
-		"Translatephrase",
-		Schema
-	));
+	return (waw.Translatephrase = waw.mongoose.model('Translatephrase', Schema));
 };

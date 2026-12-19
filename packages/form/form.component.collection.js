@@ -10,10 +10,10 @@ module.exports = function (waw) {
 		components: [
 			{
 				type: waw.mongoose.Schema.Types.ObjectId,
-				ref: "Formcomponent",
+				ref: 'Formcomponent',
 			},
 		],
 	});
 
-	return (waw.Formcomponent = waw.mongoose.model("Formcomponent", Schema));
+	return (waw.Formcomponent = waw.mongoose.model('Formcomponent', Schema));
 };

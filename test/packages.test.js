@@ -45,10 +45,16 @@ for (const name of packages) {
 			if (file.includes(`${path.sep}module${path.sep}`)) continue;
 			const source = fs.readFileSync(file, 'utf8');
 			for (const [, spec] of source.matchAll(/require\(\s*['"]([^'"]+)['"]\s*\)/g)) {
-				if (spec.startsWith('.') || spec.startsWith('node:') || builtins.has(spec)) continue;
-				const pkgName = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
+				if (spec.startsWith('.') || spec.startsWith('node:') || builtins.has(spec))
+					continue;
+				const pkgName = spec.startsWith('@')
+					? spec.split('/').slice(0, 2).join('/')
+					: spec.split('/')[0];
 				if (optional.has(pkgName)) continue;
-				assert.ok(declared.has(pkgName), `${name} requires ${pkgName} but does not declare it`);
+				assert.ok(
+					declared.has(pkgName),
+					`${name} requires ${pkgName} but does not declare it`,
+				);
 			}
 		}
 	});

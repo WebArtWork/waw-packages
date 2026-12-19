@@ -1,31 +1,24 @@
 /*
  *	Sync Management
  */
-const fs = require("node:fs");
-const path = require("node:path");
+const fs = require('node:fs');
+const path = require('node:path');
 
-const j = (p) => {
+const j = p => {
 	try {
-		return JSON.parse(fs.readFileSync(p, "utf8"));
+		return JSON.parse(fs.readFileSync(p, 'utf8'));
 	} catch {
 		return null;
 	}
 };
 
-const ignored = new Set([
-	"node_modules",
-	".git",
-	".github",
-	"dist",
-	"build",
-	"coverage",
-]);
+const ignored = new Set(['node_modules', '.git', '.github', 'dist', 'build', 'coverage']);
 
-const findModules = (startDir) => {
+const findModules = startDir => {
 	const found = [];
 	const seen = new Set();
 
-	const walk = (dir) => {
+	const walk = dir => {
 		let real;
 		try {
 			real = fs.realpathSync(dir);
@@ -35,7 +28,7 @@ const findModules = (startDir) => {
 		if (seen.has(real)) return;
 		seen.add(real);
 
-		const moduleJson = path.join(dir, "module.json");
+		const moduleJson = path.join(dir, 'module.json');
 		if (fs.existsSync(moduleJson)) {
 			const cfg = j(moduleJson);
 			if (cfg && cfg.repo) {
@@ -67,21 +60,21 @@ const findModules = (startDir) => {
 
 module.exports.sync = function sync(waw) {
 	// if called as `waw sync ...`, remove "sync" token if present
-	if (waw.argv[0] === "sync") waw.argv.shift();
+	if (waw.argv[0] === 'sync') waw.argv.shift();
 
 	if (!waw.git.hasGit()) {
-		console.log("Git is not installed or not available in PATH");
+		console.log('Git is not installed or not available in PATH');
 		process.exit(1);
 	}
 
 	const modules = findModules(process.cwd());
 	if (!modules.length) {
-		console.log("There was no modules to synchronize");
+		console.log('There was no modules to synchronize');
 		process.exit(1);
 	}
 
 	const message = waw.argv[0] && waw.argv[0] !== Number(waw.argv[0]) ? waw.argv[0] : null;
-	const branch = (message ? waw.argv[1] : waw.argv[0]) || "master";
+	const branch = (message ? waw.argv[1] : waw.argv[0]) || 'master';
 
 	// mode A: waw sync  -> destructive sync (force)
 	if (!message) {
@@ -95,7 +88,7 @@ module.exports.sync = function sync(waw) {
 				console.log(`Module ${m.name} failed to synchronize`);
 			}
 		}
-		console.log("All modules were synchronized");
+		console.log('All modules were synchronized');
 		process.exit();
 	}
 
@@ -109,28 +102,27 @@ module.exports.sync = function sync(waw) {
 			console.log(`Module ${m.name} failed to update`);
 		}
 	}
-	console.log("All modules were updated and synchronized");
+	console.log('All modules were updated and synchronized');
 	process.exit();
 };
-
 
 /*
  *	Version Management
  */
 const version = function (waw) {
-	let logs = "";
+	let logs = '';
 
 	console.log('waw location: ' + waw.wawPath);
 
-	if (waw.exists(waw.wawPath + "/package.json")) {
-		logs = "waw: " + waw.readJson(waw.wawPath + "/package.json").version;
+	if (waw.exists(waw.wawPath + '/package.json')) {
+		logs = 'waw: ' + waw.readJson(waw.wawPath + '/package.json').version;
 	}
 
 	if (waw.modules && waw.modules.length) {
-		logs += "\nAccessible Modules: ";
+		logs += '\nAccessible Modules: ';
 		for (var i = 0; i < waw.modules.length; i++) {
 			if (i) {
-				logs += ", " + waw.modules[i].name;
+				logs += ', ' + waw.modules[i].name;
 			} else {
 				logs += waw.modules[i].name;
 			}

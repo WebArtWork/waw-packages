@@ -8,7 +8,7 @@ module.exports = async function (waw) {
 			},
 			company: {
 				type: waw.mongoose.Schema.Types.ObjectId,
-				ref: "Company",
+				ref: 'Company',
 				sparse: true,
 			},
 			name: String,
@@ -20,8 +20,5 @@ module.exports = async function (waw) {
 		},
 	);
 
-	return (waw.Telegramchannel = waw.mongoose.model(
-		"Telegramchannel",
-		Schema,
-	));
+	return (waw.Telegramchannel = waw.mongoose.model('Telegramchannel', Schema));
 };

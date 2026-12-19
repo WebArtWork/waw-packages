@@ -1,13 +1,13 @@
-const socketIo = require("socket.io");
+const socketIo = require('socket.io');
 
 module.exports = function (waw) {
 	if (!waw.server) {
-		throw new Error("util.socket requires waw.server (call util.express first)");
+		throw new Error('util.socket requires waw.server (call util.express first)');
 	}
 
 	const io = new socketIo.Server(waw.server, {
-		cors: { origin: "*" },
-		transports: ["websocket", "polling"]
+		cors: { origin: '*' },
+		transports: ['websocket', 'polling'],
 	});
 
 	/*
@@ -15,17 +15,17 @@ module.exports = function (waw) {
 	 */
 	let connections = [
 		function (socket) {
-			socket.on("create", function (content) {
-				socket.broadcast.emit("create", content);
+			socket.on('create', function (content) {
+				socket.broadcast.emit('create', content);
 			});
-			socket.on("update", function (content) {
-				socket.broadcast.emit("update", content);
+			socket.on('update', function (content) {
+				socket.broadcast.emit('update', content);
 			});
-			socket.on("unique", function (content) {
-				socket.broadcast.emit("unique", content);
+			socket.on('unique', function (content) {
+				socket.broadcast.emit('unique', content);
 			});
-			socket.on("delete", function (content) {
-				socket.broadcast.emit("delete", content);
+			socket.on('delete', function (content) {
+				socket.broadcast.emit('delete', content);
 			});
 		},
 	];
@@ -40,20 +40,18 @@ module.exports = function (waw) {
 			}
 		},
 		add: function (connection) {
-			if (typeof connection == "function") connections.push(connection);
+			if (typeof connection == 'function') connections.push(connection);
 		},
 	};
 
-	io.on("connection", function (socket) {
+	io.on('connection', function (socket) {
 		for (var i = 0; i < connections.length; i++) {
-			if (typeof connections[i] === "function") {
+			if (typeof connections[i] === 'function') {
 				connections[i](socket);
 			}
 		}
 	});
 };
-
-
 
 /*
 waw.socket.add(function(socket){

@@ -5,31 +5,31 @@ const {
 	GetObjectCommand,
 	ListObjectsV2Command,
 	DeleteObjectsCommand,
-} = require("@aws-sdk/client-s3");
-const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
+} = require('@aws-sdk/client-s3');
+const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 
 function ensureNoTrailingSlash(s) {
 	if (!s) return s;
-	return s.endsWith("/") ? s.slice(0, -1) : s;
+	return s.endsWith('/') ? s.slice(0, -1) : s;
 }
 
-function safeExtFromName(name = "") {
-	const idx = name.lastIndexOf(".");
-	if (idx <= 0) return "";
+function safeExtFromName(name = '') {
+	const idx = name.lastIndexOf('.');
+	if (idx <= 0) return '';
 	const ext = name
 		.slice(idx + 1)
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "");
-	return ext ? `.${ext}` : "";
+		.replace(/[^a-z0-9]+/g, '');
+	return ext ? `.${ext}` : '';
 }
 
-function slugContainer(containerId = "") {
+function slugContainer(containerId = '') {
 	return String(containerId)
-		.normalize("NFKD")
-		.replace(/[^a-zA-Z0-9/_-]+/g, "_")
-		.replace(/\/+/g, "/")
-		.replace(/^\//, "")
-		.replace(/\/$/, "")
+		.normalize('NFKD')
+		.replace(/[^a-zA-Z0-9/_-]+/g, '_')
+		.replace(/\/+/g, '/')
+		.replace(/^\//, '')
+		.replace(/\/$/, '')
 		.slice(0, 120);
 }
 
@@ -39,41 +39,39 @@ function slugContainer(containerId = "") {
  */
 function makeKey({ containerId, fileId, variant, name } = {}) {
 	const c = slugContainer(containerId);
-	if (!c) throw new Error("containerId is required");
+	if (!c) throw new Error('containerId is required');
 
-	const f = String(fileId || "").trim();
-	if (!f) throw new Error("fileId is required");
+	const f = String(fileId || '').trim();
+	if (!f) throw new Error('fileId is required');
 
-	const v = String(variant || "").trim();
-	if (!v) throw new Error("variant is required");
+	const v = String(variant || '').trim();
+	if (!v) throw new Error('variant is required');
 
-	const ext = safeExtFromName(name || "");
+	const ext = safeExtFromName(name || '');
 	return `${c}/${f}/${v}${ext}`;
 }
 
 function makePrefix({ containerId, fileId } = {}) {
 	const c = slugContainer(containerId);
-	if (!c) throw new Error("containerId is required");
+	if (!c) throw new Error('containerId is required');
 
-	const f = String(fileId || "").trim();
-	if (!f) throw new Error("fileId is required");
+	const f = String(fileId || '').trim();
+	if (!f) throw new Error('fileId is required');
 
 	return `${c}/${f}/`;
 }
 
 function createCloudflare(waw) {
 	const cfg = waw?.config?.cloudflare || {};
-	if (!cfg.bucket) throw new Error("cloudflare.bucket is required");
-	if (!cfg.accessKeyId) throw new Error("cloudflare.accessKeyId is required");
-	if (!cfg.secretAccessKey)
-		throw new Error("cloudflare.secretAccessKey is required");
+	if (!cfg.bucket) throw new Error('cloudflare.bucket is required');
+	if (!cfg.accessKeyId) throw new Error('cloudflare.accessKeyId is required');
+	if (!cfg.secretAccessKey) throw new Error('cloudflare.secretAccessKey is required');
 
 	const accountId = cfg.accountId;
-	const endpoint =
-		cfg.endpoint || `https://${accountId}.r2.cloudflarestorage.com`;
+	const endpoint = cfg.endpoint || `https://${accountId}.r2.cloudflarestorage.com`;
 
 	const client = new S3Client({
-		region: "auto",
+		region: 'auto',
 		endpoint,
 		credentials: {
 			accessKeyId: cfg.accessKeyId,
@@ -82,12 +80,12 @@ function createCloudflare(waw) {
 		forcePathStyle: true,
 	});
 
-	const publicBaseUrl = ensureNoTrailingSlash(cfg.publicBaseUrl || "");
+	const publicBaseUrl = ensureNoTrailingSlash(cfg.publicBaseUrl || '');
 	const expiresSeconds = Number(cfg.signExpiresSeconds || 900);
 
 	function getPublicUrl(key) {
 		if (!publicBaseUrl) return null;
-		return `${publicBaseUrl}/${encodeURI(key).replace(/%2F/g, "/")}`;
+		return `${publicBaseUrl}/${encodeURI(key).replace(/%2F/g, '/')}`;
 	}
 
 	async function signUpload({ key, contentType }) {
@@ -130,7 +128,7 @@ function createCloudflare(waw) {
 					new DeleteObjectsCommand({
 						Bucket: cfg.bucket,
 						Delete: {
-							Objects: listed.Contents.map((o) => ({
+							Objects: listed.Contents.map(o => ({
 								Key: o.Key,
 							})),
 						},

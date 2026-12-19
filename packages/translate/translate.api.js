@@ -1,8 +1,8 @@
-module.exports = async (waw) => {
+module.exports = async waw => {
 	// await waw.Translatephrase.deleteMany({});
 	// await waw.Translatelanguage.deleteMany({});
 	// await waw.Translate.deleteMany({});
-	const crud = (model) => {
+	const crud = model => {
 		const ensure = async (req, res, next) => {
 			req.body = req.body || {};
 
@@ -28,7 +28,7 @@ module.exports = async (waw) => {
 			},
 			fetch: {
 				ensure: waw.next,
-				query: (req) => {
+				query: req => {
 					return {
 						_id: req.body._id,
 					};
@@ -39,7 +39,7 @@ module.exports = async (waw) => {
 			},
 			update: {
 				ensure: waw.next,
-				query: (req) => {
+				query: req => {
 					return {
 						_id: req.body._id,
 					};
@@ -47,7 +47,7 @@ module.exports = async (waw) => {
 			},
 			delete: {
 				ensure: waw.next,
-				query: (req) => {
+				query: req => {
 					return {
 						_id: req.body._id,
 					};
@@ -55,7 +55,7 @@ module.exports = async (waw) => {
 			},
 		};
 	};
-	waw.crud.config("translate", crud(waw.Translate));
-	waw.crud.config("translatephrase", crud(waw.Translatephrase));
-	waw.crud.config("translatelanguage", crud());
+	waw.crud.config('translate', crud(waw.Translate));
+	waw.crud.config('translatephrase', crud(waw.Translatephrase));
+	waw.crud.config('translatelanguage', crud());
 };

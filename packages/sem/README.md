@@ -12,8 +12,8 @@ When [`index.js`](index.js) runs, it performs these steps in order:
 
 1. Initializes Express + HTTP server, base middleware, and auth helpers ([`util.express`](util.express.js))
 2. Initializes MongoDB + the rotating session middleware ([`util.mongo`](util.mongo.js)) — `await`ed
-   - Builds `waw.mongoUrl` and connects Mongoose if `waw.config.mongo` is configured
-   - Always installs the store-backed `express-session` middleware (store only when connected)
+    - Builds `waw.mongoUrl` and connects Mongoose if `waw.config.mongo` is configured
+    - Always installs the store-backed `express-session` middleware (store only when connected)
 3. Initializes Socket.IO ([`util.socket`](util.socket.js))
 4. Initializes the CRUD engine ([`util.crud`](util.crud.js))
 5. Loads every module file ending with `collection.js` (in module order), `await require(file)(waw)`
@@ -28,6 +28,7 @@ When [`index.js`](index.js) runs, it performs these steps in order:
 ## Exposed API on `waw`
 
 ### Express / HTTP
+
 `util.express.js` creates and exposes:
 
 - `waw.app` — Express app
@@ -59,6 +60,7 @@ Auth helpers:
 ---
 
 ### MongoDB + Sessions
+
 `util.mongo.js` sets:
 
 - `waw.mongoose` — Mongoose instance
@@ -80,12 +82,13 @@ Sessions behavior (the store-backed session installed by `util.mongo`, in additi
 - Cookie `domain` uses `waw.config.domain` when provided.
 - Session name is `express.sid.<prefix>` where `<prefix>` is `waw.config.prefix` or empty.
 - Secret rotation is maintained in the project’s `server.json` (`waw.configServerPath`) under `secretKeys` as an array of `{ key, createdAt }`; the full list is passed as the session `secret` array.
-  - A new 32-byte hex secret is generated if there is no secret or the newest is older than one week.
-  - Up to 5 recent secrets are kept to allow rotation without invalidating existing sessions.
+    - A new 32-byte hex secret is generated if there is no secret or the newest is older than one week.
+    - Up to 5 recent secrets are kept to allow rotation without invalidating existing sessions.
 
 ---
 
 ### Socket.IO
+
 `util.socket.js` creates a Socket.IO server on `waw.server` and exposes:
 
 - `waw.socket.io` — Socket.IO server instance
@@ -109,6 +112,7 @@ Defaults:
 - `waw.crud.finalize()` — scans `waw.modules[*].crud` and registers CRUD endpoints for each configured resource
 
 ### Endpoint set
+
 For each CRUD resource named `<crudName>`, Sem mounts routes under `/api/<crudName>`. Which routes are mounted depends on the resource config:
 
 - `/create` (POST) — always
@@ -121,6 +125,7 @@ For each CRUD resource named `<crudName>`, Sem mounts routes under `/api/<crudNa
 Default queries scope reads/writes by `moderators: req.user._id` (and `author` for delete). `create`, `update`, and `delete` broadcast a socket event via `waw.emit('<crudName>_create' | '_update' | '_delete', doc)`.
 
 ### Hook wiring
+
 `waw.crud.config(part, config)` reads per-action config objects and stores behavior on `waw` using names like:
 
 - `required_<action>_<part>[_<name>]` (array of required body fields)
@@ -132,6 +137,7 @@ Default queries scope reads/writes by `moderators: req.user._id` (and `author` f
 At request time, Sem uses these to validate required fields, authorize access, and modify query behavior.
 
 ### Models / schema resolution
+
 When registering a resource, Sem resolves a Mongoose model as:
 
 - `waw.<CrudCapitalName>` if already present on `waw`, otherwise
