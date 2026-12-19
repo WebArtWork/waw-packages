@@ -1,6 +1,38 @@
 {
-  "name": "@wawjs/waw-core",
-  "version": "26.0.2",
-  "main": "index.js",
-  "license": "MIT"
+	"name": "@wawjs/waw-core",
+	"version": "26.0.2",
+	"description": "waw core module: project and module scaffolding, sync, PM2 process control and small runtime helpers.",
+	"license": "MIT",
+	"main": "index.js",
+	"files": [
+		"**/*.js",
+		"**/*.json",
+		"**/*.md",
+		"!test/**",
+		"module/**"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/WebArtWork/waw-packages.git",
+		"directory": "packages/core"
+	},
+	"homepage": "https://api.itkamianets.com/packages/waw-core",
+	"bugs": {
+		"url": "https://github.com/WebArtWork/waw-packages/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"waw",
+		"waw-module",
+		"api-itkp",
+		"core"
+	],
+	"dependencies": {
+		"pm2": "6.0.14"
+	}
 }

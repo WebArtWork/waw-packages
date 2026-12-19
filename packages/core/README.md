@@ -118,7 +118,7 @@ Prints aggregated AI instructions by concatenating the global `AI_INSTRUCTIONS.m
 
 ## Module Manifest
 
-The core module is defined by `server/core/module.json`. It declares a repository URL, installs `pm2` as a dependency, and is ordered before all other modules using `"before": "*"` to ensure its CLI commands and runtime helpers are available first.
+The core module is defined by `module.json`: it is ordered before all other modules with `"before": "*"`, so its CLI commands and runtime helpers are available first. Its npm dependency (`pm2`) is declared in `package.json` and installed by npm with the package.
 
 ---
 

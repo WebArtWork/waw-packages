@@ -1,21 +1,30 @@
 {
-	"repo": "https://github.com/WebArtWork/waw-form.git",
 	"name": "Form",
 	"crud": [
 		{
 			"name": "form",
 			"update": {
-				"keys": ["title"]
+				"keys": [
+					"title"
+				]
 			},
-			"delete": [""]
+			"delete": [
+				""
+			]
 		},
 		{
 			"name": "formcomponent",
 			"update": {
-				"keys": ["name", "key", "props", "components"]
+				"keys": [
+					"name",
+					"key",
+					"props",
+					"components"
+				]
 			},
-			"delete": [""]
+			"delete": [
+				""
+			]
 		}
-	],
-	"dependencies": {}
+	]
 }

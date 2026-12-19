@@ -1,0 +1,36 @@
+{
+	"name": "@wawjs/waw-telegram",
+	"version": "26.0.0",
+	"description": "waw Telegram module: contact messages and channels through a grammY bot.",
+	"license": "MIT",
+	"files": [
+		"**/*.js",
+		"**/*.json",
+		"**/*.md",
+		"!test/**"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/WebArtWork/waw-packages.git",
+		"directory": "packages/telegram"
+	},
+	"homepage": "https://api.itkamianets.com/packages/waw-telegram",
+	"bugs": {
+		"url": "https://github.com/WebArtWork/waw-packages/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"waw",
+		"waw-module",
+		"api-itkp",
+		"telegram"
+	],
+	"dependencies": {
+		"grammy": "1.43.0"
+	}
+}

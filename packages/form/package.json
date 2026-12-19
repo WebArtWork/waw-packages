@@ -1,0 +1,33 @@
+{
+	"name": "@wawjs/waw-form",
+	"version": "26.0.0",
+	"description": "waw form module: forms and form components stored in MongoDB with generated CRUD routes.",
+	"license": "MIT",
+	"files": [
+		"**/*.js",
+		"**/*.json",
+		"**/*.md",
+		"!test/**"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/WebArtWork/waw-packages.git",
+		"directory": "packages/form"
+	},
+	"homepage": "https://api.itkamianets.com/packages/waw-form",
+	"bugs": {
+		"url": "https://github.com/WebArtWork/waw-packages/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"waw",
+		"waw-module",
+		"api-itkp",
+		"form"
+	]
+}

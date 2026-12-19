@@ -164,10 +164,10 @@ Sem exposes a module scaffolding command via `server/sem/cli.js`:
 
 ## Module Manifest
 
-Sem is defined by `server/sem/module.json`:
+Sem is defined by `module.json`; its npm dependencies are declared in `package.json` and installed by npm with the package:
 
 - `after: "core"` and `before: "*"` to ensure it runs after core but before other modules by default
-- Installs dependencies: `cors`, `express`, `express-session`, `mongoose`, `connect-mongo`, `formidable`, `method-override`, `serve-favicon`, `cookie-parser`, `socket.io`, and `marked`
+- Dependencies: `cors`, `express`, `express-session`, `mongoose`, `connect-mongo`, `formidable`, `method-override`, `serve-favicon`, `cookie-parser`, `socket.io`, and `marked`
 
 ---
 

@@ -1,0 +1,33 @@
+{
+	"name": "@wawjs/waw-translate",
+	"version": "26.0.0",
+	"description": "waw translate module: translations, phrases and languages stored in MongoDB.",
+	"license": "MIT",
+	"files": [
+		"**/*.js",
+		"**/*.json",
+		"**/*.md",
+		"!test/**"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/WebArtWork/waw-packages.git",
+		"directory": "packages/translate"
+	},
+	"homepage": "https://api.itkamianets.com/packages/waw-translate",
+	"bugs": {
+		"url": "https://github.com/WebArtWork/waw-packages/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"waw",
+		"waw-module",
+		"api-itkp",
+		"translate"
+	]
+}

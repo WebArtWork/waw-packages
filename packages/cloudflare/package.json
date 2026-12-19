@@ -1,0 +1,38 @@
+{
+	"name": "@wawjs/waw-cloudflare",
+	"version": "26.0.0",
+	"description": "waw Cloudflare R2 module: upload intents, base64 uploads and signed URLs over the S3 API.",
+	"license": "MIT",
+	"files": [
+		"**/*.js",
+		"**/*.json",
+		"**/*.md",
+		"!test/**",
+		"default.jpg"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/WebArtWork/waw-packages.git",
+		"directory": "packages/cloudflare"
+	},
+	"homepage": "https://api.itkamianets.com/packages/waw-cloudflare",
+	"bugs": {
+		"url": "https://github.com/WebArtWork/waw-packages/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"waw",
+		"waw-module",
+		"api-itkp",
+		"cloudflare"
+	],
+	"dependencies": {
+		"@aws-sdk/s3-request-presigner": "3.980.0",
+		"@aws-sdk/client-s3": "3.980.0"
+	}
+}
