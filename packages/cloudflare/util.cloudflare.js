@@ -3,7 +3,6 @@ const {
 	S3Client,
 	PutObjectCommand,
 	GetObjectCommand,
-	DeleteObjectCommand,
 	ListObjectsV2Command,
 	DeleteObjectsCommand,
 } = require("@aws-sdk/client-s3");

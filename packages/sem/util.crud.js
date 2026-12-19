@@ -365,7 +365,7 @@ module.exports = function (waw) {
 			);
 		};
 		if (Array.isArray(crud.unique)) {
-			for (var i = 0; i < crud.unique.length; i++) {
+			for (let i = 0; i < crud.unique.length; i++) {
 				crud_unique(crud.unique[i]);
 			}
 		} else if (typeof crud.unique == "object") crud_unique(crud.unique);
@@ -410,7 +410,7 @@ module.exports = function (waw) {
 			);
 		};
 		if (crud.delete) {
-			for (var i = 0; i < crud.delete.length; i++) {
+			for (let i = 0; i < crud.delete.length; i++) {
 				crud_delete(crud.delete[i] || "");
 			}
 		}

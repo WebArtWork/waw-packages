@@ -125,13 +125,11 @@ module.exports.newProject = async function (waw) {
 			waw.newProject.repo = waw.argv[1];
 			t.close();
 		} else {
-			let text = "Which project you want to start with?",
-				counter = 0,
+			let counter = 0,
 				repos = {};
 
 			for (let key in projectRepoList) {
 				repos[++counter] = projectRepoList[key];
-				text += "\n" + key;
 			}
 
 			// numeric selection passed as 2nd arg like: waw new myapp 3
@@ -257,7 +255,7 @@ module.exports.newModule = async function newModule(waw) {
 
 	const ctx = {
 		...waw,
-		git,
+		git: waw.git,
 		// template inputs
 		name,
 		Name: name.charAt(0).toUpperCase() + name.slice(1),
