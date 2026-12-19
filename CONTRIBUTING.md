@@ -14,7 +14,7 @@
 
 4. Push and open a pull request. CI must pass; Codex reviews it and a developer merges.
 
-Dependabot pull requests that change a package's dependencies need a changeset too: check out the branch, run
-`npx changeset`, choose `patch` for the affected packages, commit and push.
+Dependabot pull requests get their changeset from the Dependabot changeset workflow, which commits a `patch`
+changeset to the branch when a package's `dependencies` change. Edit its text if the update needs a note.
 
 Rules for the packages and releases are in [AGENTS.md](AGENTS.md).
