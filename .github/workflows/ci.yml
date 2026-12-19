@@ -85,8 +85,7 @@ jobs:
       - name: Test
         run: npm test
       - name: Audit production dependencies
-        # Critical advisories block a merge. Raise to high once pm2 7 lands in waw-core (roadmap).
-        run: npm audit --omit=dev --audit-level=critical
+        run: npm audit --omit=dev --audit-level=high
       - name: Check what a release would publish
         run: |
           for dir in packages/*/; do
