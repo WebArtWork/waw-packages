@@ -1,5 +1,9 @@
 module.exports = async function (waw) {
-	waw.crud("form", {
+	waw.app.get("/status", (req, res) => {
+		res.status(200).send(true);
+	});
+
+	const crud = {
 		create: {
 			ensure: waw.role("admin", (req, res, next) => {
 				req.body.domain = req.get("host");
@@ -10,21 +14,8 @@ module.exports = async function (waw) {
 		get: {
 			ensure: waw.next,
 			query: (req) => {
-				const params = {};
-
-				const [_, queryString] = req.originalUrl.split("?");
-
-				if (queryString) {
-					queryString.split("&").forEach((param) => {
-						const [key, value] = param.split("=");
-
-						params[decodeURIComponent(key)] =
-							decodeURIComponent(value);
-					});
-				}
-
-				return params.appId
-					? { appId: params.appId }
+				return req.query.appId
+					? { appId: req.query.appId }
 					: { domain: req.get("host") };
 			},
 		},
@@ -52,5 +43,7 @@ module.exports = async function (waw) {
 				};
 			},
 		},
-	});
+	};
+	waw.crud.config("form", crud);
+	waw.crud.config("formcomponent", crud);
 };

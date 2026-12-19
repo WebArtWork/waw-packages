@@ -1,8 +1,13 @@
 {
-	"name": "Notifier",
-	"router": "index.js",
-	"priority": 10,
+	"name": "Telegram",
+	"crud": {
+		"name": "telegramchannel",
+		"update": {
+			"keys": ["chat", "company", "name", "description", "data"]
+		},
+		"delete": [""]
+	},
 	"dependencies": {
-		"slimbot": "*"
+		"grammy": "1.43.0"
 	}
 }
