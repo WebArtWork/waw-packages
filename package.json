@@ -22,12 +22,14 @@
 		"verify": "npm run check && npm run lint && npm run format:check && npm test",
 		"changeset": "changeset",
 		"changeset:version": "changeset version && npm install --package-lock-only --ignore-scripts",
-		"release": "changeset publish"
+		"release": "changeset publish",
+		"test:integration": "node --test --test-concurrency=1 \"test/integration/*.test.js\""
 	},
 	"devDependencies": {
 		"@changesets/changelog-github": "2.0.1",
 		"@changesets/cli": "3.2.0",
 		"@eslint/js": "10.0.1",
+		"@wawjs/cli": "26.2.0",
 		"eslint": "10.17.0",
 		"globals": "17.15.0",
 		"prettier": "3.10.3"

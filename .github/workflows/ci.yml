@@ -92,3 +92,33 @@ jobs:
             npm pack --dry-run --json "./$dir" > /dev/null
           done
           echo "Every package packs."
+
+  integration:
+    name: Integration (MongoDB)
+    # Starts a waw project with the real CLI runtime, every package of this repository as a local module and a
+    # MongoDB database, then calls its routes (test/integration).
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      WAW_TEST_MONGO: mongodb://127.0.0.1:27017
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Integration tests
+        run: npm run test:integration

@@ -1,0 +1,4 @@
+{
+	"name": "Testauth",
+	"after": ["core", "sem"]
+}
