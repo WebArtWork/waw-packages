@@ -80,6 +80,13 @@ npm run verify
 
 `verify` runs `check`, `lint`, `format:check` and `test`. `npm run format` fixes formatting.
 
+`npm run test:integration` starts a waw project with the real CLI runtime (`@wawjs/cli`, a dev dependency), a copy of
+every package as a local module and a MongoDB database, then calls its routes (`test/integration`). It needs
+MongoDB (`WAW_TEST_MONGO`, default `mongodb://127.0.0.1:27017`) and skips without it, except in CI, where a MongoDB
+service runs it on every pull request. The test project signs users in with the header `x-test-user` (`admin` or
+`user`, `test/integration/fixture/testauth`), a test-only module that is never published. A change to a route or a
+role check gets a test there.
+
 ## Writing and commits
 
 - Plain, short sentences; no em dash anywhere. Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`), scoped
