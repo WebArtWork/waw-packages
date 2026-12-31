@@ -49,8 +49,8 @@ for (const name of folders) {
 	const mod = read('module.json');
 
 	if (pkg.name !== `@wawjs/waw-${name}`) fail(where, `name must be @wawjs/waw-${name}`);
-	if (!exact.test(pkg.version || '') || !pkg.version.startsWith('26.'))
-		fail(where, 'version must be 26.x.y');
+	if (!exact.test(pkg.version || '') || !/^2[67]\./.test(pkg.version))
+		fail(where, 'version must be 26.x.y or 27.x.y');
 	if (pkg.license !== 'MIT') fail(where, 'license must be MIT');
 	if (pkg.publishConfig?.access !== 'public') fail(where, 'publishConfig.access must be public');
 	if (pkg.repository?.directory !== where) fail(where, `repository.directory must be ${where}`);
