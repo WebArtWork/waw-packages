@@ -18,6 +18,19 @@ const checkExact = (where, deps = {}) => {
 
 checkExact('package.json devDependencies', rootPkg.devDependencies);
 
+// A package's overrides reach projects through the CLI; the root repeats them, so CI installs and audits the
+// same versions (npm ignores the overrides of a workspace).
+const checkOverrides = (where, overrides = {}, root = {}) => {
+	for (const [name, value] of Object.entries(overrides)) {
+		if (typeof value === 'object') checkOverrides(where, value, root[name]);
+		else if (!exact.test(value) || root[name] !== value)
+			fail(
+				where,
+				`override ${name}@${value} must be exact and repeated in the root package.json`,
+			);
+	}
+};
+
 const folders = fs.readdirSync(path.join(root, 'packages')).sort();
 const listed = rootPkg.workspaces.map(w => w.replace(/^packages\//, '')).sort();
 if (folders.join() !== listed.join()) {
@@ -59,6 +72,7 @@ for (const name of folders) {
 	if (pkg.engines?.node !== '>=24') fail(where, 'engines.node must be >=24');
 	if (!pkg.description) fail(where, 'description is missing');
 	checkExact(`${where}/package.json dependencies`, pkg.dependencies);
+	checkOverrides(`${where}/package.json`, pkg.overrides, rootPkg.overrides);
 	if (pkg.peerDependencies)
 		fail(where, 'peerDependencies are not used: waw installs each module in its own folder');
 

@@ -42,6 +42,9 @@ No `^`, `~`, `*` or `latest`: two deploys of the same commit run the same code.
 - **Exact versions only**, everywhere: `dependencies` of packages and `devDependencies` of the root. `.npmrc`
   has `save-exact=true`. A package's npm dependencies are in its `package.json`, never in `module.json`, so npm
   installs them with the package. No `peerDependencies`: each module is installed in its own folder.
+- A dependency that holds back a safe version of its own dependency is fixed with `overrides`: in the
+  package's `package.json`, where `@wawjs/cli` 27.1.0 or later applies it in projects, and repeated in the root
+  `package.json`, where CI installs and audits it. Remove it once the dependency ships the fix.
 - `module.json` holds only waw metadata: `name`, `before`/`after`, `crud`. No `repo`: `waw sync` would replace
   the installed package with a git checkout.
 - A package never requires another package by path. It talks to other modules through the shared `waw`
