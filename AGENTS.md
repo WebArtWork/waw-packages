@@ -25,7 +25,7 @@ carries its starting version.
 in its own folder (`node_modules/.waw/<name>`):
 
 ```json
-{ "modules": { "core": "26.0.3", "sem": "26.0.2" } }
+{ "modules": { "core": "27.0.0", "sem": "27.0.0" } }
 ```
 
 No `^`, `~`, `*` or `latest`: two deploys of the same commit run the same code.
@@ -37,11 +37,14 @@ No `^`, `~`, `*` or `latest`: two deploys of the same commit run the same code.
 - Every package folder has `package.json`, `module.json`, `README.md` (people), `AI_INSTRUCTIONS.md` (agents;
   `waw ai` prints it), `BREAKING.md`, `LICENSE` and, after its first release, `CHANGELOG.md` (written by
   Changesets).
-- `package.json`: name `@wawjs/waw-<folder>`, version `26.x.y`, MIT, `engines.node` `>=24`, `files`,
+- `package.json`: name `@wawjs/waw-<folder>`, version `27.x.y`, MIT, `engines.node` `>=24`, `files`,
   `repository.directory`, `publishConfig.access: public`.
 - **Exact versions only**, everywhere: `dependencies` of packages and `devDependencies` of the root. `.npmrc`
   has `save-exact=true`. A package's npm dependencies are in its `package.json`, never in `module.json`, so npm
   installs them with the package. No `peerDependencies`: each module is installed in its own folder.
+- A dependency that holds back a safe version of its own dependency is fixed with `overrides`: in the
+  package's `package.json`, where `@wawjs/cli` 27.1.0 or later applies it in projects, and repeated in the root
+  `package.json`, where CI installs and audits it. Remove it once the dependency ships the fix.
 - `module.json` holds only waw metadata: `name`, `before`/`after`, `crud`. No `repo`: `waw sync` would replace
   the installed package with a git checkout.
 - A package never requires another package by path. It talks to other modules through the shared `waw`
@@ -51,9 +54,9 @@ No `^`, `~`, `*` or `latest`: two deploys of the same commit run the same code.
 
 ## Versions
 
-- The major is the waw major, 26, the same for every package and the CLI. Features are `minor`, fixes and
+- The major is the waw major, 27, the same for every package and the CLI. Features are `minor`, fixes and
   dependency updates are `patch`; a change to only `README.md` or `AI_INSTRUCTIONS.md` is a `patch`.
-- A breaking change (the move to `/api/v1` resource routes and problem-details errors) waits for 27, released for
+- A breaking change (the move to `/api/v1` resource routes and problem-details errors) waits for 28, released for
   every package together, with a `BREAKING.md` section each.
 
 ## Releases from pull requests

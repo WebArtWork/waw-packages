@@ -23,8 +23,8 @@ npm install -g @wawjs/cli
 ```json
 {
 	"modules": {
-		"core": "26.0.3",
-		"sem": "26.0.2"
+		"core": "27.0.0",
+		"sem": "27.0.0"
 	}
 }
 ```
